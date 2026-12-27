@@ -39,7 +39,7 @@ export const createAuthMiddleware = (userRepository: UserRepository) => {
       throw new AppError(
         "You have been banned. Contact your administrator",
         403,
-        ERROR_CODES.UNAUTHORIZED,
+        ERROR_CODES.FORBIDDEN,
       );
     }
 
