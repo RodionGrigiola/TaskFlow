@@ -26,6 +26,10 @@ export const updateTaskSchema = z
 export type CreateTaskInput = z.infer<typeof createTaskSchema>;
 export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;
 
-export const taskParamsSchema = z.object({
-  id: z.string().min(1),
+// export const taskParamsSchema = z.object({
+//   id: z.string().min(1),
+// });
+
+export const taskIdParamsSchema = z.object({
+  id: z.uuid(),
 });

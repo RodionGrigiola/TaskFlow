@@ -23,6 +23,7 @@ export const createTaskController = (taskService: TaskService) => {
 
     async getTask(req: Request, res: Response) {
       const { id } = res.locals.validated.params;
+      console.log("id", id);
       const task = await taskService.getTaskById(id);
       res.status(200).json(task);
     },

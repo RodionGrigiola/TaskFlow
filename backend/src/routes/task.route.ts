@@ -7,7 +7,7 @@ import { validate } from "../middleware/validate.js";
 import {
   createTaskSchema,
   updateTaskSchema,
-  taskParamsSchema,
+  taskIdParamsSchema,
 } from "../validation/task.schemas.js";
 
 export const createTaskRouter = (
@@ -22,7 +22,7 @@ export const createTaskRouter = (
   router.get("/", taskController.getTasks);
   router.get(
     "/:id",
-    validate(taskParamsSchema, "params"),
+    validate(taskIdParamsSchema, "params"),
     taskController.getTask,
   );
 
@@ -36,7 +36,7 @@ export const createTaskRouter = (
   router.patch(
     "/:id",
     apiKeyGuard,
-    validate(taskParamsSchema, "params"),
+    validate(taskIdParamsSchema, "params"),
     validate(updateTaskSchema, "body"),
     taskController.updateTask,
   );
@@ -44,7 +44,7 @@ export const createTaskRouter = (
   router.delete(
     "/:id",
     apiKeyGuard,
-    validate(taskParamsSchema, "params"),
+    validate(taskIdParamsSchema, "params"),
     taskController.deleteTask,
   );
 
